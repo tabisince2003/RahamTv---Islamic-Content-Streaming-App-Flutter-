@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_tokens.dart';
+import '../widgets/glass_card.dart';
 import '../widgets/social_footer.dart';
 
 const double _maxContentWidth = 900.0;
@@ -60,15 +62,16 @@ class MoreScreen extends StatelessWidget {
 
           final content = SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 90),
             child: Column(
               children: [
-                const SizedBox(height: 8),
+                SizedBox(height: AppTokens.space8),
                 const _ProfileHeader(),
-                const SizedBox(height: 8),
-                _SectionLabel(title: 'Quick Access'),
-                const SizedBox(height: 12),
+                SizedBox(height: AppTokens.space8),
+                const _SectionLabel(title: 'Quick Access'),
+                SizedBox(height: AppTokens.space12),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.space16),
                   child: GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -85,11 +88,11 @@ class MoreScreen extends StatelessWidget {
                     },
                   ),
                 ),
-                const SizedBox(height: 8),
-                _SectionLabel(title: 'Connect With Us'),
-                const SizedBox(height: 8),
+                SizedBox(height: AppTokens.space8),
+                const _SectionLabel(title: 'Connect With Us'),
+                SizedBox(height: AppTokens.space8),
                 const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  padding: EdgeInsets.symmetric(horizontal: AppTokens.space16),
                   child: SocialFooter(),
                 ),
                 const SizedBox(height: 24),
@@ -118,28 +121,23 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      shadowColor: AppColors.primary.withValues(alpha: 0.15),
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.3)),
-      ),
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      borderRadius: const BorderRadius.all(Radius.circular(AppTokens.space20)),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppTokens.space20),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
               AppColors.primaryContainer.withValues(alpha: 0.3),
-              AppColors.surface,
+              Colors.transparent,
               AppColors.secondaryContainer.withValues(alpha: 0.15),
             ],
           ),
         ),
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppTokens.space20),
         child: Column(
           children: [
             Row(
@@ -171,7 +169,7 @@ class _ProfileHeader extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                SizedBox(width: AppTokens.space16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,7 +182,7 @@ class _ProfileHeader extends StatelessWidget {
                           color: AppColors.onBackground,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppTokens.space4),
                       Text(
                         'user@example.com',
                         style: GoogleFonts.inter(
@@ -192,9 +190,9 @@ class _ProfileHeader extends StatelessWidget {
                           color: AppColors.onSurfaceVariant,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: AppTokens.space8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.space10, vertical: AppTokens.space4),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(20),
@@ -210,7 +208,7 @@ class _ProfileHeader extends StatelessWidget {
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 6),
+                            SizedBox(width: AppTokens.space6),
                             Text(
                               'Member',
                               style: GoogleFonts.inter(
@@ -239,15 +237,15 @@ class _ProfileHeader extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: AppTokens.space20),
             // Stats Row
             Row(
               children: [
-                _StatItem(value: '24', label: 'Programs'),
+                const _StatItem(value: '24', label: 'Programs'),
                 Container(width: 1, height: 32, color: AppColors.outlineVariant.withValues(alpha: 0.4)),
-                _StatItem(value: '156', label: 'Videos'),
+                const _StatItem(value: '156', label: 'Videos'),
                 Container(width: 1, height: 32, color: AppColors.outlineVariant.withValues(alpha: 0.4)),
-                _StatItem(value: '12', label: 'Favorites'),
+                const _StatItem(value: '12', label: 'Favorites'),
               ],
             ),
           ],
@@ -331,12 +329,9 @@ class _UtilityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.3)),
-      ),
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusLg)),
       child: InkWell(
         onTap: () {
           if (item.route != null) {
@@ -350,9 +345,9 @@ class _UtilityCard extends StatelessWidget {
             );
           }
         },
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusLg)),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

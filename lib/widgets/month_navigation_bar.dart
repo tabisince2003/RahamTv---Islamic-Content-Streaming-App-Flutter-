@@ -11,6 +11,8 @@ class MonthNavigationBar extends StatelessWidget {
   final VoidCallback onNext;
   final VoidCallback onTodayPressed;
 
+  static const List<String> _arabicNumerals = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
   const MonthNavigationBar({
     super.key,
     required this.monthName,
@@ -25,8 +27,7 @@ class MonthNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final yearDisplay = showArabic
         ? '${year.toString().replaceAllMapped(RegExp(r'\d'), (match) {
-            const arabicNumerals = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-            return arabicNumerals[int.parse(match.group(0)!)];
+            return _arabicNumerals[int.parse(match.group(0)!)];
           })} هـ'
         : '$year AH';
 
@@ -34,7 +35,7 @@ class MonthNavigationBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
         border: Border.all(
           color: AppColors.outlineVariant.withValues(alpha: 0.3),
           width: 1,
@@ -100,13 +101,13 @@ class _NavButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: const BorderRadius.all(Radius.circular(12)),
       child: Container(
         width: 44,
         height: 44,
         decoration: BoxDecoration(
           color: AppColors.primaryContainer,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
         ),
         child: Icon(
           icon,

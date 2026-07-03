@@ -7,10 +7,14 @@ import '../screens/status_videos_screen.dart';
 import '../screens/important_videos_screen.dart';
 import '../screens/donation_screen.dart';
 import '../screens/profile_screen.dart';
+import '../screens/auth_screen.dart';
+import '../screens/favorites_screen.dart';
 import '../screens/playlist_detail_screen.dart';
 import '../screens/video_player_screen.dart';
 import '../screens/islamic_calendar_screen.dart';
 import '../screens/qibla_compass_screen.dart';
+import '../screens/contact_us_screen.dart';
+import '../screens/wazaif_screen.dart';
 import 'scaffold_with_nav_bar.dart';
 
 /// Router configuration using GoRouter v14+
@@ -106,11 +110,32 @@ class AppRouter {
             const QiblaCompassScreen(),
       ),
 
+      // Auth Screen (Login/Register)
+      GoRoute(
+        path: '/auth',
+        builder: (BuildContext context, GoRouterState state) =>
+            const AuthScreen(),
+      ),
+
+      // Favorites Screen
+      GoRoute(
+        path: '/favorites',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FavoritesScreen(),
+      ),
+
       // Important Videos Screen (Pushed as a full screen from categories or home)
       GoRoute(
         path: '/important_videos',
         builder: (BuildContext context, GoRouterState state) =>
             const ImportantVideosScreen(),
+      ),
+
+      // Wazaif Screen
+      GoRoute(
+        path: '/wazaif',
+        builder: (BuildContext context, GoRouterState state) =>
+            const WazaifScreen(),
       ),
 
       // Playlist Detail Screen
@@ -130,6 +155,13 @@ class AppRouter {
           final videoIndex = int.parse(state.pathParameters['videoIndex'] ?? '0');
           return VideoPlayerScreen(playlistId: playlistId, videoIndex: videoIndex);
         },
+      ),
+
+      // Contact Us Screen
+      GoRoute(
+        path: '/contact_us',
+        builder: (BuildContext context, GoRouterState state) =>
+            const ContactUsScreen(),
       ),
     ],
   );

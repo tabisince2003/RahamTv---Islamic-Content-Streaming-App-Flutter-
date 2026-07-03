@@ -24,7 +24,7 @@ class CalendarGrid extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: cs.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
         border: Border.all(
           color: cs.outlineVariant.withValues(alpha: 0.3),
           width: 1,
@@ -59,7 +59,7 @@ class CalendarGrid extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: isFriday
-                    ? const Color(0xFF2E7D32)
+                    ? const Color(0xFFD4760A)
                     : cs.onSurfaceVariant,
               ),
             ),
@@ -130,11 +130,11 @@ class CalendarGrid extends StatelessWidget {
                     : hasEvent
                         ? day.event!.color.withValues(alpha: 0.1)
                         : Colors.transparent,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: const BorderRadius.all(Radius.circular(12)),
             // Friday border
             border: day.isFriday && !day.isToday
                 ? Border.all(
-                    color: const Color(0xFF2E7D32).withValues(alpha: 0.3),
+                    color: const Color(0xFFD4760A).withValues(alpha: 0.3),
                     width: 1,
                   )
                 : null,
@@ -164,7 +164,7 @@ class CalendarGrid extends StatelessWidget {
                       : day.isSelected
                           ? cs.primary
                           : day.isFriday
-                              ? const Color(0xFF2E7D32)
+                              ? const Color(0xFFD4760A)
                               : cs.onSurface,
                 ),
               ),

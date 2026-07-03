@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import '../theme/app_tokens.dart';
 import '../view_models/islamic_calendar_view_model.dart';
 import '../models/islamic_event.dart';
+import '../widgets/glass_card.dart';
 import '../widgets/hijri_date_card.dart';
 import '../widgets/month_navigation_bar.dart';
 import '../widgets/calendar_grid.dart';
@@ -82,13 +84,13 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
           ),
         ],
       ),
-      body: Consumer<IslamicCalendarViewModel>(
-        builder: (context, vm, child) {
-          return FadeTransition(
-            opacity: _fadeAnimation,
-            child: SlideTransition(
-              position: _slideAnimation,
-              child: LayoutBuilder(
+      body: FadeTransition(
+        opacity: _fadeAnimation,
+        child: SlideTransition(
+          position: _slideAnimation,
+          child: Consumer<IslamicCalendarViewModel>(
+            builder: (context, vm, child) {
+              return LayoutBuilder(
                 builder: (context, constraints) {
                   final content = _buildContent(vm, constraints.maxWidth);
                   if (constraints.maxWidth > 900) {
@@ -101,10 +103,10 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
                   }
                   return content;
                 },
-              ),
-            ),
-          );
-        },
+              );
+            },
+          ),
+        ),
       ),
     );
   }
@@ -121,7 +123,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
         ),
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(AppTokens.space16, AppTokens.space16, AppTokens.space16, MediaQuery.of(context).padding.bottom + 90),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -135,7 +137,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
               showArabic: vm.showArabic,
               onToggleLocale: vm.toggleLocale,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppTokens.space16),
             MonthNavigationBar(
               monthName: vm.currentMonthName,
               year: vm.currentYear,
@@ -144,7 +146,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
               onNext: vm.nextMonth,
               onTodayPressed: vm.selectToday,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppTokens.space16),
             CalendarGrid(
               days: vm.calendarDays,
               showArabic: vm.showArabic,
@@ -154,7 +156,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
                 }
               },
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppTokens.space16),
             DateInfoFooter(
               hijriDateAr: vm.selectedDateInfoAr,
               hijriDateEn: vm.selectedDateInfoEn,
@@ -170,9 +172,9 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
                   : null,
               showArabic: vm.showArabic,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: AppTokens.space16),
             if (vm.monthEvents.isNotEmpty) _buildMonthEventsSection(vm),
-            const SizedBox(height: 32),
+            SizedBox(height: AppTokens.space32),
           ],
         ),
       ),
@@ -180,20 +182,11 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
   }
 
   Widget _buildMonthEventsSection(IslamicCalendarViewModel vm) {
-    final cs = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: cs.outlineVariant.withValues(alpha: 0.3),
-          width: 1,
-        ),
-      ),
+    return GlassCard(
+      padding: const EdgeInsets.all(AppTokens.space20),
+      borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusLg)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -204,10 +197,10 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
                 height: 20,
                 decoration: BoxDecoration(
                   color: const Color(0xFFFED65B),
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: const BorderRadius.all(Radius.circular(AppTokens.space2)),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: AppTokens.space8),
               Text(
                 vm.showArabic ? 'أحداث الشهر' : 'This Month\'s Events',
                 style: GoogleFonts.montserrat(
@@ -218,7 +211,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppTokens.space16),
           ...vm.monthEvents.map((event) => _buildEventItem(event, vm.showArabic)),
         ],
       ),
@@ -229,11 +222,11 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
     final theme = Theme.of(context);
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: AppTokens.space12),
+      padding: const EdgeInsets.all(AppTokens.space12),
       decoration: BoxDecoration(
         color: event.color.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
         border: Border.all(
           color: event.color.withValues(alpha: 0.15),
           width: 1,
@@ -246,7 +239,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
             height: 44,
             decoration: BoxDecoration(
               color: event.color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
             ),
             child: Icon(
               event.icon,
@@ -254,7 +247,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
               size: 22,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: AppTokens.space12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -285,7 +278,7 @@ class _IslamicCalendarScreenState extends State<IslamicCalendarScreen>
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: const Color(0xFFFED65B).withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
               ),
               child: Text(
                 showArabic ? 'مميز' : 'Special',

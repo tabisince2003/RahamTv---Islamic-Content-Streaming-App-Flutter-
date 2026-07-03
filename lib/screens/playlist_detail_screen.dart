@@ -1,10 +1,13 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../data/mock_data.dart';
 import '../models/models.dart';
+import '../theme/app_tokens.dart';
 import '../view_models/youtube_view_model.dart';
+import '../widgets/glass_card.dart';
 
 const double _largeScreenBreakpoint = 600.0;
 const double _maxContentWidth = 800.0;
@@ -31,7 +34,6 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
   Future<void> _loadPlaylist() async {
     setState(() => _isLoading = true);
     try {
-      // Try from API ViewModel first
       final viewModel = context.read<YouTubeViewModel>();
       final apiPlaylist = await viewModel.getPlaylistById(widget.playlistId);
       if (apiPlaylist != null) {
@@ -43,7 +45,6 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
       }
     } catch (_) {}
 
-    // Fallback to mock data
     try {
       final playlist = MockData.allPlaylists.firstWhere((p) => p.id == widget.playlistId);
       final videos = MockData.getVideosForPlaylist(widget.playlistId);
@@ -108,10 +109,10 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.network(
-                        playlist.thumbnailUrl,
+                      CachedNetworkImage(
+                        imageUrl: playlist.thumbnailUrl,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
+                        errorWidget: (context, error, stackTrace) => Container(
                           color: cs.primary,
                           child: const Icon(Icons.playlist_play_rounded, color: Colors.white24, size: 64),
                         ),
@@ -163,7 +164,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
 
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppTokens.space16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -175,7 +176,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                           height: 1.5,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: AppTokens.space16),
                       if (videos.isNotEmpty)
                         SizedBox(
                           width: double.infinity,
@@ -196,12 +197,12 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                               backgroundColor: cs.primary,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                               ),
                             ),
                           ),
                         ),
-                      const SizedBox(height: 20),
+                      SizedBox(height: AppTokens.space20),
                       Text(
                         'Videos',
                         style: GoogleFonts.montserrat(
@@ -231,6 +232,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                     (context, index) {
                       final video = videos[index];
                       return _PlaylistVideoTile(
+                        key: ValueKey(video.youtubeVideoId),
                         video: video,
                         index: index,
                         onTap: () {
@@ -242,7 +244,7 @@ class _PlaylistDetailScreenState extends State<PlaylistDetailScreen> {
                   ),
                 ),
 
-              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              SliverToBoxAdapter(child: SizedBox(height: MediaQuery.of(context).padding.bottom + 90)),
             ],
           );
 
@@ -268,6 +270,7 @@ class _PlaylistVideoTile extends StatelessWidget {
   final VoidCallback onTap;
 
   const _PlaylistVideoTile({
+    super.key,
     required this.video,
     required this.index,
     required this.onTap,
@@ -276,35 +279,44 @@ class _PlaylistVideoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 28,
-              child: Text(
-                '${index + 1}',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: cs.onSurfaceVariant,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.space16, vertical: AppTokens.space8),
+      child: GlassCard(
+        padding: EdgeInsets.zero,
+        borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusSm)),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusSm)),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 28,
+                child: Text(
+                  '${index + 1}',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: cs.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
+              SizedBox(width: AppTokens.space8),
             ClipRRect(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
               child: Stack(
                 children: [
-                  Image.network(
-                    video.thumbnailUrl,
+                  CachedNetworkImage(
+                    imageUrl: video.thumbnailUrl,
                     width: 120,
                     height: 68,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => Container(
+                    placeholder: (context, url) => Container(
+                      width: 120,
+                      height: 68,
+                      color: cs.surfaceContainer,
+                    ),
+                    errorWidget: (context, url, error) => Container(
                       width: 120,
                       height: 68,
                       color: cs.surfaceContainer,
@@ -368,6 +380,8 @@ class _PlaylistVideoTile extends StatelessWidget {
           ],
         ),
       ),
+      ),
     );
   }
 }
+

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_tokens.dart';
 import 'app_top_bar.dart';
+import 'glass_card.dart';
 
 class FeaturedCarousel extends StatefulWidget {
   final List<CarouselItem> items;
@@ -56,27 +58,28 @@ class _FeaturedCarouselState extends State<FeaturedCarousel> {
             itemBuilder: (context, index) {
               final item = widget.items[index];
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                key: ValueKey(item.title),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.space8),
                 child: _CarouselItemCard(item: item),
               );
             },
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppTokens.space16),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             widget.items.length,
             (index) => AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.symmetric(horizontal: 4),
+              margin: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
               width: _currentIndex == index ? 28 : 8,
               height: 8,
               decoration: BoxDecoration(
                 color: _currentIndex == index
                     ? AppColors.secondary
                     : AppColors.outlineVariant,
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusSm)),
               ),
             ),
           ),
@@ -93,81 +96,82 @@ class _CarouselItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 4,
-      shadowColor: Colors.black.withValues(alpha: 0.2),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (item.imageUrl.startsWith('assets/'))
-            Image.asset(item.imageUrl, fit: BoxFit.cover)
-          else
-            CachedNetworkImage(
-              imageUrl: item.imageUrl,
-              fit: BoxFit.cover,
-              placeholder: (context, url) => Container(
-                color: AppColors.surfaceContainer,
-                child: const Center(child: CircularProgressIndicator()),
+    return GlassCard(
+      borderRadius: const BorderRadius.all(Radius.circular(20)),
+      padding: EdgeInsets.zero,
+      child: ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (item.imageUrl.startsWith('assets/'))
+              Image.asset(item.imageUrl, fit: BoxFit.cover)
+            else
+              CachedNetworkImage(
+                imageUrl: item.imageUrl,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  color: AppColors.surfaceContainer,
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: AppColors.surfaceContainer,
+                  child: const Icon(Icons.image_not_supported_outlined),
+                ),
               ),
-              errorWidget: (context, url, error) => Container(
-                color: AppColors.surfaceContainer,
-                child: const Icon(Icons.image_not_supported_outlined),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.8),
+                  ],
+                ),
               ),
             ),
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  Colors.black.withValues(alpha: 0.8),
+            Padding(
+              padding: const EdgeInsets.all(AppTokens.space20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  EyebrowLabel(
+                    label: item.category,
+                    backgroundColor: AppColors.secondary.withValues(alpha: 0.9),
+                    textColor: AppColors.onSecondary,
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.title,
+                        style: GoogleFonts.montserrat(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: AppTokens.space8),
+                      Text(
+                        item.description,
+                        style: GoogleFonts.inter(
+                          fontSize: 13,
+                          color: Colors.white70,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                EyebrowLabel(
-                  label: item.category,
-                  backgroundColor: AppColors.secondary.withValues(alpha: 0.9),
-                  textColor: AppColors.onSecondary,
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.title,
-                      style: GoogleFonts.montserrat(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      item.description,
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        color: Colors.white70,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

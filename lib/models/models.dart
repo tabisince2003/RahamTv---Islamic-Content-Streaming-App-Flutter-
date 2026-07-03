@@ -128,6 +128,7 @@ class VideoCategory {
   final int? videoCount;
   final bool highlighted;
   final bool spansFull;
+  final int? playlistId;
 
   const VideoCategory({
     required this.title,
@@ -136,6 +137,7 @@ class VideoCategory {
     this.videoCount,
     this.highlighted = false,
     this.spansFull = false,
+    this.playlistId,
   });
 }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/models.dart';
+import '../services/youtube_api_service.dart';
 import '../services/youtube_explode_service.dart';
 import '../data/mock_data.dart';
 
@@ -24,11 +25,11 @@ class YouTubeViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      // Use mock data for playlist metadata (titles, descriptions, thumbnail URLs)
-      _playlists = MockData.allPlaylists;
+      _playlists = await YouTubeApiService.fetchPlaylists();
     } catch (e) {
       _hasError = true;
-      _errorMessage = 'Failed to load playlists.';
+      _errorMessage = 'Failed to load playlists. Please check your connection.';
+      _playlists = MockData.allPlaylists;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -56,7 +57,30 @@ class YouTubeViewModel extends ChangeNotifier {
       );
     }
 
-    // Fetch real videos from YouTube
+    // Fetch real videos from YouTube API
+    try {
+      final videos = await YouTubeApiService.fetchPlaylistVideos(
+        playlist.youtubePlaylistId,
+      );
+
+      if (videos.isNotEmpty) {
+        _playlistVideosCache[playlistId] = videos;
+        _playlists[index] = PlaylistItem(
+          id: playlist.id,
+          title: playlist.title,
+          description: playlist.description,
+          thumbnailUrl: playlist.thumbnailUrl,
+          videoCount: '${videos.length} videos',
+          totalDuration: playlist.totalDuration,
+          youtubePlaylistId: playlist.youtubePlaylistId,
+          videos: videos,
+        );
+        notifyListeners();
+        return _playlists[index];
+      }
+    } catch (_) {}
+
+    // Fallback to youtube_explode
     try {
       final videos = await YouTubeExplodeService.getPlaylistVideos(
         playlist.youtubePlaylistId,

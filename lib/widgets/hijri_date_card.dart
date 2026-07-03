@@ -1,6 +1,9 @@
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/islamic_event.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_tokens.dart';
 
 /// Top section card showing today's Hijri date prominently
 class HijriDateCard extends StatelessWidget {
@@ -25,7 +28,7 @@ class HijriDateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppTokens.space24),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -36,7 +39,7 @@ class HijriDateCard extends StatelessWidget {
             Color(0xFF1A7A5A),
           ],
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusXl)),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF0C3D30).withValues(alpha: 0.3),
@@ -47,29 +50,27 @@ class HijriDateCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Top row with locale toggle
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Islamic pattern decoration
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
+                  horizontal: AppTokens.space12,
+                  vertical: AppTokens.space6,
                 ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusXl)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
                       Icons.auto_awesome,
-                      color: Color(0xFFFED65B),
+                      color: AppColors.gold,
                       size: 14,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: AppTokens.space4),
                     Text(
                       showArabic ? 'التقويم الهجري' : 'Hijri Calendar',
                       style: GoogleFonts.inter(
@@ -81,18 +82,17 @@ class HijriDateCard extends StatelessWidget {
                   ],
                 ),
               ),
-              // Locale toggle button
               InkWell(
                 onTap: onToggleLocale,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusXl)),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
+                    horizontal: AppTokens.space12,
+                    vertical: AppTokens.space6,
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusXl)),
                   ),
                   child: Text(
                     showArabic ? 'EN' : 'عربي',
@@ -107,9 +107,8 @@ class HijriDateCard extends StatelessWidget {
             ],
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.space20),
 
-          // Crescent Moon Icon
           Container(
             width: 64,
             height: 64,
@@ -117,33 +116,31 @@ class HijriDateCard extends StatelessWidget {
               shape: BoxShape.circle,
               color: Colors.white.withValues(alpha: 0.1),
               border: Border.all(
-                color: const Color(0xFFFED65B).withValues(alpha: 0.3),
+                color: AppColors.gold.withValues(alpha: 0.3),
                 width: 2,
               ),
             ),
             child: const Icon(
               Icons.nightlight_round,
-              color: Color(0xFFFED65B),
+              color: AppColors.gold,
               size: 32,
             ),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.space16),
 
-          // Weekday Name
           Text(
             weekdayName,
             style: GoogleFonts.inter(
-              color: const Color(0xFFFED65B),
+              color: AppColors.gold,
               fontSize: 14,
               fontWeight: FontWeight.w500,
               letterSpacing: 1.2,
             ),
           ),
 
-          const SizedBox(height: 8),
+          const SizedBox(height: AppTokens.space8),
 
-          // Main Date Display (Arabic)
           Text(
             dateArabic,
             style: GoogleFonts.amiri(
@@ -155,9 +152,8 @@ class HijriDateCard extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
 
-          const SizedBox(height: 4),
+          const SizedBox(height: AppTokens.space4),
 
-          // English Date
           Text(
             dateEnglish,
             style: GoogleFonts.inter(
@@ -167,44 +163,49 @@ class HijriDateCard extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.space16),
 
-          // Next Event Preview
           if (nextEvent != null)
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 10,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: nextEvent!.color.withValues(alpha: 0.3),
-                  width: 1,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    nextEvent!.icon,
-                    color: nextEvent!.color,
-                    size: 16,
+            ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTokens.space16,
+                    vertical: AppTokens.space10,
                   ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      showArabic ? nextEvent!.titleAr : nextEvent!.title,
-                      style: GoogleFonts.inter(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
+                    border: Border.all(
+                      color: nextEvent!.color.withValues(alpha: 0.3),
+                      width: 1,
                     ),
                   ),
-                ],
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        nextEvent!.icon,
+                        color: nextEvent!.color,
+                        size: AppTokens.iconSm,
+                      ),
+                      const SizedBox(width: AppTokens.space8),
+                      Flexible(
+                        child: Text(
+                          showArabic ? nextEvent!.titleAr : nextEvent!.title,
+                          style: GoogleFonts.inter(
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
         ],

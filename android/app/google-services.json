@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "495203895977",
+    "project_id": "rahamtv-84e8d",
+    "storage_bucket": "rahamtv-84e8d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:495203895977:android:d5f5d0c88b9ab07dc9f7b8",
+        "android_client_info": {
+          "package_name": "com.example.rahamtv"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "495203895977-7fcj6mp1si7igvbgt8jqrv61fjo4n6c2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.rahamtv",
+            "certificate_hash": "cfb755b0027c80478efda359dc26414a644e0cd2"
+          }
+        },
+        {
+          "client_id": "495203895977-usnp7oln2ppol44rcc2se31e1i8tkh0m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNetwd29o9qzu4bjSmSnGTqfDFhxChp0E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "495203895977-usnp7oln2ppol44rcc2se31e1i8tkh0m.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

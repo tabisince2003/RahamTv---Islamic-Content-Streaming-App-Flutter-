@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
+import '../theme/app_tokens.dart';
+import '../widgets/glass_card.dart';
 
 class QiblaCompassScreen extends StatefulWidget {
   const QiblaCompassScreen({super.key});
@@ -316,11 +318,11 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                 ),
               ),
             ),
-            const Spacer(flex: 2),
+              const Spacer(flex: 2),
             _buildDirectionInfo(cs, theme, isDark),
             const SizedBox(height: 16),
             _buildTipCard(cs, theme),
-            const SizedBox(height: 24),
+            SizedBox(height: MediaQuery.of(context).padding.bottom + 24),
           ],
         ),
       ),
@@ -376,7 +378,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -414,28 +416,10 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF111A16) : cs.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: _isAligned
-                ? cs.primary.withValues(alpha: 0.5)
-                : cs.outlineVariant.withValues(alpha: 0.3),
-            width: _isAligned ? 2 : 1,
-          ),
-          boxShadow: _isAligned
-              ? [
-                  BoxShadow(
-                    color: cs.primary.withValues(alpha: 0.15),
-                    blurRadius: 12,
-                    spreadRadius: 2,
-                  ),
-                ]
-              : null,
-        ),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.space24),
+      child: GlassCard(
+        padding: const EdgeInsets.all(AppTokens.space20),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusXl)),
         child: Column(
           children: [
             Row(
@@ -455,7 +439,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
               ],
             ),
             if (_locationError != null) ...[
-              const SizedBox(height: 12),
+              SizedBox(height: AppTokens.space12),
               Text(
                 _locationError!,
                 style: GoogleFonts.inter(
@@ -513,13 +497,10 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
 
   Widget _buildTipCard(ColorScheme cs, ThemeData theme) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: cs.secondaryContainer.withValues(alpha: 0.3),
-          borderRadius: BorderRadius.circular(16),
-        ),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.space24),
+      child: GlassCard(
+        padding: const EdgeInsets.all(AppTokens.space16),
+        borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusLg)),
         child: Row(
           children: [
             Icon(Icons.lightbulb_outline, color: cs.secondary, size: 20),
@@ -561,7 +542,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                 height: 4,
                 decoration: BoxDecoration(
                   color: cs.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: const BorderRadius.all(Radius.circular(2)),
                 ),
               ),
             ),
@@ -609,6 +590,8 @@ class _QiblaCompassPainter extends CustomPainter {
   final Color secondaryColor;
   final bool isDark;
   final bool isAligned;
+
+  static const _cardinalBaseStyle = TextStyle(fontWeight: FontWeight.w800);
 
   _QiblaCompassPainter({
     required this.heading,
@@ -725,10 +708,9 @@ class _QiblaCompassPainter extends CustomPainter {
       );
 
       final isNorth = entry.key == 'N';
-      final textStyle = TextStyle(
+      final textStyle = _cardinalBaseStyle.copyWith(
         color: isNorth ? secondaryColor : primaryColor,
         fontSize: isNorth ? 18 : 14,
-        fontWeight: FontWeight.w800,
       );
 
       final textPainter = TextPainter(

@@ -28,7 +28,7 @@ class DateInfoFooter extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: cs.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
         border: Border.all(
           color: cs.outlineVariant.withValues(alpha: 0.3),
           width: 1,
@@ -45,7 +45,7 @@ class DateInfoFooter extends StatelessWidget {
                 height: 20,
                 decoration: BoxDecoration(
                   color: cs.primary,
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: const BorderRadius.all(Radius.circular(2)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -88,7 +88,7 @@ class DateInfoFooter extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: event!.color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
                 border: Border.all(
                   color: event!.color.withValues(alpha: 0.2),
                   width: 1,
@@ -100,7 +100,7 @@ class DateInfoFooter extends StatelessWidget {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: event!.color.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
                     ),
                     child: Icon(
                       event!.icon,

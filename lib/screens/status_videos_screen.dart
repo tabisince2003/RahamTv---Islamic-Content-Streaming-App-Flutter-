@@ -1,13 +1,83 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:share_plus/share_plus.dart';
+import '../models/models.dart';
+import '../services/youtube_api_service.dart';
 import '../data/mock_data.dart';
-import '../widgets/social_footer.dart';
-import '../widgets/islamic_pattern_background.dart';
+import '../theme/app_tokens.dart';
+import '../widgets/brand_title.dart';
+import '../widgets/glass_card.dart';
+import 'reel_player_screen.dart';
 
 const double _maxContentWidth = 900.0;
 
-class StatusVideosScreen extends StatelessWidget {
+class StatusVideosScreen extends StatefulWidget {
   const StatusVideosScreen({super.key});
+
+  @override
+  State<StatusVideosScreen> createState() => _StatusVideosScreenState();
+}
+
+class _StatusVideosScreenState extends State<StatusVideosScreen> {
+  List<VideoItem> _shorts = [];
+  bool _isLoading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchShorts();
+  }
+
+  Future<void> _fetchShorts() async {
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+
+    try {
+      final shorts = await YouTubeApiService.fetchChannelShorts();
+      setState(() {
+        _shorts = shorts;
+        _isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        _shorts = MockData.statusVideos;
+        _isLoading = false;
+        _error = 'Failed to load from YouTube. Showing sample videos.';
+      });
+    }
+  }
+
+  void _playVideo(int index) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ReelPlayerScreen(
+          videos: _shorts,
+          initialIndex: index,
+        ),
+      ),
+    );
+  }
+
+  void _shareVideo(VideoItem video) {
+    if (video.youtubeVideoId.isNotEmpty && !video.youtubeVideoId.startsWith('vid_')) {
+      SharePlus.instance.share(
+        ShareParams(
+          text: 'Check out this video: https://www.youtube.com/watch?v=${video.youtubeVideoId}',
+          subject: video.title,
+        ),
+      );
+    } else {
+      SharePlus.instance.share(
+        ShareParams(
+          text: 'Check out RahamTV - Islamic Content Streaming App',
+          subject: 'RahamTV',
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,18 +86,19 @@ class StatusVideosScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Status Videos',
-          style: GoogleFonts.montserrat(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
+        title: const BrandTitle(),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: _fetchShorts,
           ),
-        ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Upload feature coming soon!')),
+            const SnackBar(content: const Text('Upload feature coming soon!')),
           );
         },
         backgroundColor: cs.secondary,
@@ -44,54 +115,67 @@ class StatusVideosScreen extends StatelessWidget {
             crossAxisCount = 3;
           }
 
-          final grid = IslamicPatternBackground(
-            child: Column(
+          final grid = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.space16, vertical: AppTokens.space4),
                   child: Text(
-                    'Short spiritual reminders, Quranic recitations, and daily status clips.',
+                    _error ?? 'Short spiritual reminders, Quranic recitations, and daily status clips.',
                     style: GoogleFonts.inter(
                       fontSize: 14,
-                      color: theme.textTheme.bodySmall?.color,
+                      color: _error != null ? theme.colorScheme.error : theme.textTheme.bodySmall?.color,
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppTokens.space12),
                 Expanded(
-                  child: GridView.builder(
-                    padding: const EdgeInsets.all(12),
-                    itemCount: MockData.statusVideos.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: 9 / 16,
-                    ),
-                    itemBuilder: (context, index) {
-                      final video = MockData.statusVideos[index];
-                      return StatusVideoCard(
-                        imageUrl: video.thumbnailUrl,
-                        title: video.title,
-                        viewCount: video.views,
-                        onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Playing Reel: ${video.title}')),
-                          );
-                        },
-                        onSharePressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Shared Reel: ${video.title}')),
-                          );
-                        },
-                      );
-                    },
-                  ),
+                  child: _isLoading
+                      ? const Center(child: const CircularProgressIndicator())
+                      : RefreshIndicator(
+                          onRefresh: _fetchShorts,
+                          child: _shorts.isEmpty
+                              ? Center(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(Icons.video_collection_outlined, size: 64, color: cs.onSurfaceVariant),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        'No status videos found',
+                                        style: GoogleFonts.inter(fontSize: 16, color: cs.onSurfaceVariant),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'Pull down to refresh',
+                                        style: GoogleFonts.inter(fontSize: 12, color: cs.onSurfaceVariant),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              : GridView.builder(
+                                  padding: EdgeInsets.fromLTRB(AppTokens.space12, AppTokens.space12, AppTokens.space12, MediaQuery.of(context).padding.bottom + 90),
+                                  itemCount: _shorts.length,
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: crossAxisCount,
+                                    crossAxisSpacing: 10,
+                                    mainAxisSpacing: 10,
+                                    childAspectRatio: 9 / 16,
+                                  ),
+                                  itemBuilder: (context, index) {
+                                    final video = _shorts[index];
+                                    return StatusVideoCard(
+                                      key: ValueKey(video.youtubeVideoId),
+                                      video: video,
+                                      onTap: () => _playVideo(index),
+                                      onSharePressed: () => _shareVideo(video),
+                                    );
+                                  },
+                                ),
+                        ),
                 ),
               ],
-            ),
-          );
+            );
 
           if (constraints.maxWidth > _maxContentWidth) {
             return Center(
@@ -104,6 +188,126 @@ class StatusVideosScreen extends StatelessWidget {
 
           return grid;
         },
+      ),
+    );
+  }
+}
+
+class StatusVideoCard extends StatelessWidget {
+  final VideoItem video;
+  final VoidCallback? onTap;
+  final VoidCallback? onSharePressed;
+
+  const StatusVideoCard({
+    super.key,
+    required this.video,
+    this.onTap,
+    this.onSharePressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final imageUrl = video.thumbnailUrl;
+
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      borderRadius: const BorderRadius.all(Radius.circular(14)),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.all(Radius.circular(14)),
+          child: SizedBox(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (imageUrl.startsWith('assets/'))
+                  Image.asset(imageUrl, fit: BoxFit.cover)
+                else
+                  Image.network(
+                    imageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: cs.surfaceContainerHighest,
+                      child: const Icon(Icons.image_not_supported_outlined),
+                    ),
+                  ),
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.8),
+                      ],
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: cs.primary.withValues(alpha: 0.9),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.play_arrow_rounded,
+                      color: cs.onPrimary,
+                      size: 28,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppTokens.space10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          video.title,
+                          style: GoogleFonts.inter(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SizedBox(height: AppTokens.space2),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '${video.views} views',
+                              style: GoogleFonts.inter(
+                                fontSize: 10,
+                                color: Colors.white70,
+                              ),
+                            ),
+                            InkWell(
+                              onTap: onSharePressed,
+                              borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+                              child: const Padding(
+                                padding: EdgeInsets.all(4),
+                                child: Icon(Icons.share_outlined, color: Colors.white70, size: 16),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

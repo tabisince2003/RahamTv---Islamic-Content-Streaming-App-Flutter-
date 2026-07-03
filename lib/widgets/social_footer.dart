@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../theme/app_tokens.dart';
+import 'glass_card.dart';
 
 class SocialFooter extends StatelessWidget {
   final VoidCallback? onFacebookPressed;
@@ -23,7 +25,7 @@ class SocialFooter extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: AppTokens.space24, horizontal: AppTokens.space16),
       child: Column(
         children: [
           Text(
@@ -34,10 +36,10 @@ class SocialFooter extends StatelessWidget {
               color: theme.textTheme.titleMedium?.color,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppTokens.space16),
           Wrap(
-            spacing: 12,
-            runSpacing: 12,
+            spacing: AppTokens.space12,
+            runSpacing: AppTokens.space12,
             alignment: WrapAlignment.center,
             children: [
               _SocialIconButton(
@@ -74,13 +76,13 @@ class SocialFooter extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppTokens.space20),
           Container(
             width: 40,
             height: 3,
             decoration: BoxDecoration(
               color: theme.colorScheme.outlineVariant,
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusSm)),
             ),
           ),
         ],
@@ -125,7 +127,7 @@ class _SocialIconButton extends StatelessWidget {
                 ),
               );
             },
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: const BorderRadius.all(Radius.circular(24)),
             child: Center(
               child: Icon(icon, color: color, size: 22),
             ),
@@ -156,14 +158,12 @@ class StatusVideoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
 
-    return Card(
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      shadowColor: Colors.black.withValues(alpha: 0.15),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+    return GlassCard(
+      borderRadius: const BorderRadius.all(Radius.circular(14)),
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(14)),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -214,7 +214,7 @@ class StatusVideoCard extends StatelessWidget {
               left: 0,
               right: 0,
               child: Padding(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(AppTokens.space10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -228,7 +228,7 @@ class StatusVideoCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppTokens.space2),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -241,9 +241,9 @@ class StatusVideoCard extends StatelessWidget {
                         ),
                         InkWell(
                           onTap: onSharePressed,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
                           child: const Padding(
-                            padding: EdgeInsets.all(4),
+                            padding: EdgeInsets.all(AppTokens.space4),
                             child: Icon(Icons.share_outlined, color: Colors.white70, size: 16),
                           ),
                         ),
@@ -318,92 +318,77 @@ class SpiritualVerseCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
 
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      shadowColor: cs.primary.withValues(alpha: 0.1),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              cs.primaryContainer.withValues(alpha: 0.15),
-              cs.secondaryContainer.withValues(alpha: 0.08),
+    return GlassCard(
+      borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusLg)),
+      padding: const EdgeInsets.all(AppTokens.space24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(AppTokens.space6),
+                decoration: BoxDecoration(
+                  color: cs.secondary.withValues(alpha: 0.15),
+                  borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusSm)),
+                ),
+                child: Icon(
+                  Icons.auto_awesome_outlined,
+                  color: cs.secondary,
+                  size: AppTokens.iconSm,
+                ),
+              ),
+              const SizedBox(width: AppTokens.space10),
+              Text(
+                'Spiritual Verse',
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: cs.secondary,
+                  letterSpacing: 0.5,
+                ),
+              ),
             ],
           ),
-        ),
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: cs.secondary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    Icons.auto_awesome_outlined,
-                    color: cs.secondary,
-                    size: 16,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Text(
-                  'Spiritual Verse',
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: cs.secondary,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
+          const SizedBox(height: AppTokens.space20),
+          Text(
+            verse,
+            style: GoogleFonts.inter(
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+              fontStyle: FontStyle.italic,
+              height: 1.6,
+              color: theme.textTheme.bodyLarge?.color,
             ),
-            const SizedBox(height: 20),
-            Text(
-              verse,
-              style: GoogleFonts.inter(
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
-                fontStyle: FontStyle.italic,
-                height: 1.6,
-                color: theme.textTheme.bodyLarge?.color,
+          ),
+          const SizedBox(height: AppTokens.space20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                attribution,
+                style: GoogleFonts.inter(
+                  fontSize: 13,
+                  color: theme.textTheme.bodySmall?.color,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  attribution,
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    color: theme.textTheme.bodySmall?.color,
-                    fontWeight: FontWeight.w500,
-                  ),
+              Container(
+                decoration: BoxDecoration(
+                  color: cs.secondary.withValues(alpha: 0.1),
+                  borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusSm)),
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                    color: cs.secondary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: IconButton(
-                    icon: const Icon(Icons.share_outlined),
-                    color: cs.secondary,
-                    onPressed: onSharePressed,
-                    constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                    padding: EdgeInsets.zero,
-                  ),
+                child: IconButton(
+                  icon: const Icon(Icons.share_outlined),
+                  color: cs.secondary,
+                  onPressed: onSharePressed,
+                  constraints: const BoxConstraints(minWidth: AppTokens.space32, minHeight: AppTokens.space32),
+                  padding: EdgeInsets.zero,
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -426,76 +411,61 @@ class DonationCtaCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
 
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      shadowColor: cs.secondary.withValues(alpha: 0.15),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              cs.secondary.withValues(alpha: 0.1),
-              cs.primary.withValues(alpha: 0.08),
-            ],
+    return GlassCard(
+      borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusLg)),
+      padding: const EdgeInsets.all(AppTokens.space24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(AppTokens.space10),
+            decoration: BoxDecoration(
+              color: cs.secondary.withValues(alpha: 0.15),
+              borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
+            ),
+            child: Icon(
+              Icons.favorite_outlined,
+              color: cs.secondary,
+              size: AppTokens.iconLg,
+            ),
           ),
-        ),
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: cs.secondary.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.favorite_outlined,
-                color: cs.secondary,
-                size: 24,
-              ),
+          const SizedBox(height: AppTokens.space16),
+          Text(
+            title,
+            style: GoogleFonts.montserrat(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: theme.textTheme.titleLarge?.color,
             ),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: GoogleFonts.montserrat(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: theme.textTheme.titleLarge?.color,
-              ),
+          ),
+          const SizedBox(height: AppTokens.space8),
+          Text(
+            description,
+            style: GoogleFonts.inter(
+              fontSize: 14,
+              color: theme.textTheme.bodySmall?.color,
+              height: 1.5,
             ),
-            const SizedBox(height: 8),
-            Text(
-              description,
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                color: theme.textTheme.bodySmall?.color,
-                height: 1.5,
+          ),
+          const SizedBox(height: AppTokens.space20),
+          SizedBox(
+            width: double.infinity,
+            height: AppTokens.space48,
+            child: ElevatedButton.icon(
+              onPressed: onDonatePressed,
+              icon: const Icon(Icons.favorite_outline, size: 18),
+              label: Text(
+                'Donate Now',
+                style: GoogleFonts.inter(fontWeight: FontWeight.w600),
               ),
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton.icon(
-                onPressed: onDonatePressed,
-                icon: const Icon(Icons.favorite_outline, size: 18),
-                label: Text(
-                  'Donate Now',
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600),
-                ),
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
-                  ),
+              style: ElevatedButton.styleFrom(
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(AppTokens.radiusXl)),
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/models.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_tokens.dart';
 import 'app_top_bar.dart';
+import 'glass_card.dart';
 
 class FeaturedProgramCard extends StatelessWidget {
   final ProgramItem program;
@@ -17,14 +19,12 @@ class FeaturedProgramCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 4,
-      shadowColor: AppColors.primary.withValues(alpha: 0.2),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+    return GlassCard(
+      borderRadius: const BorderRadius.all(Radius.circular(20)),
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
         child: SizedBox(
           height: 240,
           child: Stack(
@@ -68,16 +68,17 @@ class FeaturedProgramCard extends StatelessWidget {
                 left: 0,
                 right: 0,
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(AppTokens.space20),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      EyebrowLabel(
+                      const EyebrowLabel(
                         label: 'Featured Series',
                         backgroundColor: AppColors.secondary,
                         textColor: AppColors.onSecondary,
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: AppTokens.space10),
                       Text(
                         program.title,
                         style: GoogleFonts.montserrat(
@@ -88,12 +89,12 @@ class FeaturedProgramCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppTokens.space8),
                       Row(
                         children: [
                           const Icon(Icons.schedule_outlined,
                               color: Colors.white70, size: 16),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: AppTokens.space6),
                           Text(
                             program.schedule,
                             style: GoogleFonts.inter(
@@ -127,14 +128,12 @@ class ProgramCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      shadowColor: Colors.black.withValues(alpha: 0.08),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+    return GlassCard(
+      borderRadius: const BorderRadius.all(Radius.circular(16)),
+      padding: EdgeInsets.zero,
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -165,7 +164,7 @@ class ProgramCard extends StatelessWidget {
                 ),
               ),
             Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(AppTokens.space14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -179,7 +178,7 @@ class ProgramCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: AppTokens.space6),
                   Text(
                     program.description,
                     style: GoogleFonts.inter(
@@ -189,14 +188,14 @@ class ProgramCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppTokens.space12),
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
                       onPressed: onTap,
                       style: OutlinedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
                         ),
                         side: const BorderSide(color: AppColors.primary),
                       ),

@@ -119,15 +119,15 @@ class MockData {
   ];
 
   static List<VideoCategory> get importantVideoCategories => [
-    VideoCategory(title: 'Surah Benefit & Virtues', subtitle: '124 Videos', icon: Icons.library_books_outlined, videoCount: 124),
-    VideoCategory(title: 'Wazaif', subtitle: '86 Videos', icon: Icons.bookmark_outlined, videoCount: 86),
-    VideoCategory(title: 'Tazkiya Workshop', subtitle: 'Digital Course', icon: Icons.school_outlined, highlighted: true),
-    VideoCategory(title: 'Asma-e-azam given to Anbiya', subtitle: 'Divine Names', icon: Icons.star_outline, videoCount: 52),
-    VideoCategory(title: 'App Beete', subtitle: '42 Stories', icon: Icons.history_outlined, videoCount: 42),
-    VideoCategory(title: 'Shubay Azaala', subtitle: 'Q&A Clarified', icon: Icons.help_outline, videoCount: 38),
-    VideoCategory(title: 'Haroof Tahaji', subtitle: 'Basics of Faith', icon: Icons.foundation_outlined, videoCount: 61),
-    VideoCategory(title: 'Kitabul Sunnah', subtitle: 'Way of Prophet', icon: Icons.menu_book_outlined, videoCount: 45),
-    VideoCategory(title: 'Tareekh Ul Oliyah', subtitle: 'Legacy & Heritage', icon: Icons.timeline_outlined, videoCount: 33, spansFull: true),
+    VideoCategory(title: 'Surah Benefit & Virtues', subtitle: '124 Videos', icon: Icons.description_outlined, videoCount: 124, playlistId: 13),
+    VideoCategory(title: 'Wazaif', subtitle: '86 Videos', icon: Icons.bookmark, videoCount: 86, playlistId: 24),
+    VideoCategory(title: 'Tazkiya Workshop', subtitle: 'Digital Course', icon: Icons.school_outlined, highlighted: true, playlistId: 2),
+    VideoCategory(title: 'Asma-e-azam given to Anbiya', subtitle: 'Divine Names', icon: Icons.star_border, videoCount: 52, playlistId: 9),
+    VideoCategory(title: 'App Beete', subtitle: '42 Stories', icon: Icons.history, videoCount: 42, playlistId: 21),
+    VideoCategory(title: 'Shubay Azaala', subtitle: 'Q&A Clarified', icon: Icons.help_outline, videoCount: 38, playlistId: 20),
+    VideoCategory(title: 'Haroof Tahaji', subtitle: 'Basics of Faith', icon: Icons.foundation_outlined, videoCount: 61, playlistId: 8),
+    VideoCategory(title: 'Kitabul Sunnah', subtitle: 'Way of Prophet', icon: Icons.menu_book_outlined, videoCount: 45, playlistId: 10),
+    VideoCategory(title: 'Tareekh Ul Oliyah', subtitle: 'Legacy & Heritage', icon: Icons.timeline_outlined, videoCount: 33, spansFull: true, playlistId: 3),
   ];
 
   static List<VideoItem> get recommendedVideos => [

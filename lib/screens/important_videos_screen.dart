@@ -1,11 +1,11 @@
-import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../data/mock_data.dart';
 import '../models/models.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_tokens.dart';
+import '../widgets/glass_card.dart';
 
 
 const double _largeScreenBreakpoint = 600.0;
@@ -17,10 +17,10 @@ class ImportantVideosScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final categories = MockData.importantVideoCategories;
 
     return Scaffold(
+      backgroundColor: const Color(0xFF1A1A1A),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final isLargeScreen = constraints.maxWidth > _largeScreenBreakpoint;
@@ -29,32 +29,23 @@ class ImportantVideosScreen extends StatelessWidget {
             slivers: [
               // 1. Hero banner image with overlay title
               SliverAppBar(
-                expandedHeight: 220,
+                expandedHeight: 240,
                 pinned: true,
-                backgroundColor: cs.primary,
+                backgroundColor: const Color(0xFF1A1A1A),
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back, color: Colors.white),
                   onPressed: () => context.pop(),
                 ),
                 flexibleSpace: FlexibleSpaceBar(
-                  title: Text(
-                    'Spiritual Library',
-                    style: GoogleFonts.montserrat(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  centerTitle: false,
                   titlePadding: const EdgeInsets.only(left: 56, bottom: 16),
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
                       CachedNetworkImage(
-                        imageUrl: 'https://picsum.photos/seed/library/800/400',
+                        imageUrl: 'https://picsum.photos/seed/spiritual/800/400',
                         fit: BoxFit.cover,
-                        placeholder: (context, url) => Container(color: cs.primary),
-                        errorWidget: (context, url, error) => Container(color: cs.primary),
+                        placeholder: (context, url) => Container(color: const Color(0xFF1A1A1A)),
+                        errorWidget: (context, url, error) => Container(color: const Color(0xFF1A1A1A)),
                       ),
                       Container(
                         decoration: BoxDecoration(
@@ -63,21 +54,35 @@ class ImportantVideosScreen extends StatelessWidget {
                             end: Alignment.bottomCenter,
                             colors: [
                               Colors.transparent,
-                              cs.primary.withValues(alpha: 0.9),
+                              const Color(0xFF1A1A1A).withValues(alpha: 0.95),
                             ],
                           ),
                         ),
                       ),
                       Positioned(
-                        bottom: 48,
+                        bottom: 50,
                         left: 56,
                         right: 16,
-                        child: Text(
-                          'Access our curated library of wazaif, workshop resources, and Quranic virtues.',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            color: AppColors.cream.withValues(alpha: 0.8),
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Access our curated library of wazaif, workshop',
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                color: Colors.white.withValues(alpha: 0.7),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Spiritual Library',
+                              style: GoogleFonts.montserrat(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 24,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -87,7 +92,7 @@ class ImportantVideosScreen extends StatelessWidget {
 
               // 2. Bento-style Grid of Categories
               SliverPadding(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.fromLTRB(AppTokens.space16, AppTokens.space16, AppTokens.space16, MediaQuery.of(context).padding.bottom + 90),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     Text(
@@ -95,15 +100,15 @@ class ImportantVideosScreen extends StatelessWidget {
                       style: GoogleFonts.montserrat(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: cs.onSurface,
+                        color: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppTokens.space12),
 
                     // Manual Bento-style layout using rows and columns for robust structure
                     _buildBentoGrid(context, categories, isLargeScreen),
                     
-                    const SizedBox(height: 28),
+                    SizedBox(height: AppTokens.space24),
 
                     // 3. Recently Featured title
                     Row(
@@ -114,16 +119,16 @@ class ImportantVideosScreen extends StatelessWidget {
                           style: GoogleFonts.montserrat(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: cs.onSurface,
+                            color: Colors.white,
                           ),
                         ),
-                        Icon(
+                        const Icon(
                           Icons.star_rounded,
-                          color: cs.secondary,
+                          color: Color(0xFFE8A020),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppTokens.space12),
 
                     // 4. Recently Featured Horizontal List
                     SizedBox(
@@ -133,11 +138,11 @@ class ImportantVideosScreen extends StatelessWidget {
                         itemCount: MockData.recommendedVideos.length,
                         itemBuilder: (context, index) {
                           final video = MockData.recommendedVideos[index];
-                          return _FeaturedVideoCard(video: video);
+                          return _FeaturedVideoCard(key: ValueKey(video.youtubeVideoId), video: video);
                         },
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppTokens.space24),
                   ]),
                 ),
               ),
@@ -178,41 +183,41 @@ class ImportantVideosScreen extends StatelessWidget {
         Row(
           children: [
             Expanded(child: _buildBentoItem(context, items[0])),
-            const SizedBox(width: 10),
+            SizedBox(width: AppTokens.space10),
             Expanded(child: _buildBentoItem(context, items[1])),
           ],
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: AppTokens.space10),
 
         // Row 2
         Row(
           children: [
             Expanded(child: _buildBentoItem(context, items[2])), // Tazkiya Workshop
-            const SizedBox(width: 10),
+            SizedBox(width: AppTokens.space10),
             Expanded(child: _buildBentoItem(context, items[3])),
           ],
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: AppTokens.space10),
 
         // Row 3
         Row(
           children: [
             Expanded(child: _buildBentoItem(context, items[4])),
-            const SizedBox(width: 10),
+            SizedBox(width: AppTokens.space10),
             Expanded(child: _buildBentoItem(context, items[5])),
           ],
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: AppTokens.space10),
 
         // Row 4
         Row(
           children: [
             Expanded(child: _buildBentoItem(context, items[6])),
-            const SizedBox(width: 10),
+            SizedBox(width: AppTokens.space10),
             Expanded(child: _buildBentoItem(context, items[7])),
           ],
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: AppTokens.space10),
 
         // Row 5 - Spans Full
         _buildFullWidthBentoItem(context, items[8]),
@@ -221,50 +226,47 @@ class ImportantVideosScreen extends StatelessWidget {
   }
 
   Widget _buildBentoItem(BuildContext context, VideoCategory item) {
-    final cs = Theme.of(context).colorScheme;
     final isHighlighted = item.highlighted;
 
-    return Card(
-      elevation: isHighlighted ? 6 : 2,
-      color: isHighlighted ? cs.primaryContainer : cs.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: isHighlighted ? AppColors.gold : cs.outlineVariant.withValues(alpha: 0.3),
-          width: isHighlighted ? 1.5 : 1,
-        ),
+    return Container(
+      height: 140,
+      decoration: BoxDecoration(
+        color: isHighlighted ? const Color(0xFFE8A020) : const Color(0xFF2A2A2A),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
       ),
       child: InkWell(
         onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Opening Collection: ${item.title}')),
-          );
+          if (item.title == 'Wazaif') {
+            context.push('/wazaif');
+          } else if (item.playlistId != null) {
+            context.push('/playlist/${item.playlistId}');
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Opening Collection: ${item.title}')),
+            );
+          }
         },
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          height: 140,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Icon with customized backgrounds
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: isHighlighted 
-                      ? AppColors.gold.withValues(alpha: 0.2)
-                      : cs.secondary.withValues(alpha: 0.1),
+                      ? Colors.white.withValues(alpha: 0.2)
+                      : const Color(0xFF3A3A3A),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   item.icon,
-                  color: isHighlighted ? cs.secondaryContainer : cs.secondary,
+                  color: isHighlighted ? Colors.white : const Color(0xFFE8A020),
                   size: 20,
                 ),
               ),
-              
-              // Title and count
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -273,7 +275,7 @@ class ImportantVideosScreen extends StatelessWidget {
                     style: GoogleFonts.montserrat(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: isHighlighted ? Colors.white : cs.onSurface,
+                      color: Colors.white,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -283,8 +285,7 @@ class ImportantVideosScreen extends StatelessWidget {
                     item.subtitle,
                     style: GoogleFonts.inter(
                       fontSize: 10,
-                      fontWeight: isHighlighted ? FontWeight.bold : FontWeight.normal,
-                      color: isHighlighted ? AppColors.gold : cs.onSurfaceVariant,
+                      color: isHighlighted ? Colors.white.withValues(alpha: 0.8) : const Color(0xFF9E9E9E),
                     ),
                   ),
                 ],
@@ -297,80 +298,84 @@ class ImportantVideosScreen extends StatelessWidget {
   }
 
   Widget _buildFullWidthBentoItem(BuildContext context, VideoCategory item) {
-    final cs = Theme.of(context).colorScheme;
-    return CustomPaint(
-      painter: _DashedBorderPainter(color: AppColors.secondaryFixedDim, strokeWidth: 1.5, gap: 4),
-      child: Card(
-        elevation: 0,
-        color: AppColors.cream.withValues(alpha: 0.6),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: InkWell(
-          onTap: () {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF2A2A2A),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        border: Border.all(
+          color: const Color(0xFF3A3A3A),
+          width: 1,
+        ),
+      ),
+      child: InkWell(
+        onTap: () {
+          if (item.playlistId != null) {
+            context.push('/playlist/${item.playlistId}');
+          } else {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('Opening Collection: ${item.title}')),
             );
-          },
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: cs.primaryContainer,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    item.icon,
-                    color: cs.secondaryContainer,
-                    size: 24,
-                  ),
+          }
+        },
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF3A3A3A),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.title,
-                        style: GoogleFonts.montserrat(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: cs.onSurface,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'A dedicated historical and cultural directory detailing stories of great saints and prophets.',
-                        style: GoogleFonts.inter(
-                          fontSize: 11,
-                          color: cs.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
+                child: Icon(
+                  item.icon,
+                  color: const Color(0xFFE8A020),
+                  size: 24,
                 ),
-                const SizedBox(width: 8),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.subtitle,
-                      style: GoogleFonts.inter(
-                        fontSize: 11,
-fontWeight: FontWeight.bold,
-                         color: cs.secondary,
-                       ),
+                      item.title,
+                      style: GoogleFonts.montserrat(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
                     ),
                     const SizedBox(height: 4),
-                    Icon(Icons.arrow_forward_ios_outlined, size: 14, color: cs.secondary),
+                    Text(
+                      'A dedicated historical and cultural directory detailing stories of great saints and prophets.',
+                      style: GoogleFonts.inter(
+                        fontSize: 11,
+                        color: const Color(0xFF9E9E9E),
+                      ),
+                    ),
                   ],
-                )
-              ],
-            ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    item.subtitle,
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFFE8A020),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Icon(Icons.arrow_forward_ios_outlined, size: 14, color: Color(0xFFE8A020)),
+                ],
+              )
+            ],
           ),
         ),
       ),
@@ -378,81 +383,34 @@ fontWeight: FontWeight.bold,
   }
 }
 
-/// Custom painter for drawing a dashed border
-class _DashedBorderPainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double gap;
-
-  _DashedBorderPainter({
-    required this.color,
-    required this.strokeWidth,
-    required this.gap,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..style = PaintingStyle.stroke;
-
-    final RRect rrect = RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      const Radius.circular(16),
-    );
-
-    final Path path = Path()..addRRect(rrect);
-    final Path dashPath = Path();
-
-    double distance = 0.0;
-    for (final PathMetric measurePath in path.computeMetrics()) {
-      while (distance < measurePath.length) {
-        dashPath.addPath(
-          measurePath.extractPath(distance, distance + gap),
-          Offset.zero,
-        );
-        distance += gap * 2;
-      }
-    }
-    canvas.drawPath(dashPath, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 /// Horizontal video card item with Duration badge and play hover effect
 class _FeaturedVideoCard extends StatelessWidget {
   final VideoItem video;
 
-  const _FeaturedVideoCard({required this.video});
+  const _FeaturedVideoCard({super.key, required this.video});
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Container(
       width: 140,
-      margin: const EdgeInsets.only(right: 12),
+      margin: const EdgeInsets.only(right: AppTokens.space12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Thumbnail Card
-          Card(
-            elevation: 2,
-            margin: EdgeInsets.zero,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          GlassCard(
+            padding: EdgeInsets.zero,
+            borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
             child: InkWell(
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Playing: ${video.title}')),
                 );
               },
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
               child: Stack(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: const BorderRadius.all(Radius.circular(AppTokens.radiusMd)),
                     child: CachedNetworkImage(
                       imageUrl: video.thumbnailUrl,
                       height: 110,
@@ -460,18 +418,16 @@ class _FeaturedVideoCard extends StatelessWidget {
                       fit: BoxFit.cover,
                       placeholder: (context, url) => Container(
                         height: 110,
-                        color: cs.surfaceContainer,
+                        color: const Color(0xFF2A2A2A),
                         child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
                       ),
                       errorWidget: (context, url, error) => Container(
                         height: 110,
-                        color: cs.surfaceContainer,
+                        color: const Color(0xFF2A2A2A),
                         child: const Icon(Icons.image_not_supported_outlined),
                       ),
                     ),
                   ),
-                  
-                  // Hover/Press Overlay representation: play icon in center
                   Positioned.fill(
                     child: Container(
                       color: Colors.black.withValues(alpha: 0.25),
@@ -484,8 +440,6 @@ class _FeaturedVideoCard extends StatelessWidget {
                       ),
                     ),
                   ),
-
-                  // Bottom duration badge
                   Positioned(
                     bottom: 8,
                     right: 8,
@@ -493,7 +447,7 @@ class _FeaturedVideoCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: Colors.black.withValues(alpha: 0.75),
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: const BorderRadius.all(Radius.circular(4)),
                       ),
                       child: Text(
                         video.duration,
@@ -509,17 +463,15 @@ class _FeaturedVideoCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 6),
-          
-          // Video Title
+          const SizedBox(height: AppTokens.space6),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.space4),
             child: Text(
               video.title,
               style: GoogleFonts.montserrat(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: cs.onSurface,
+                color: Colors.white,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

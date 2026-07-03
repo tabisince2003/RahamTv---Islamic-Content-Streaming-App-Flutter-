@@ -33,7 +33,7 @@ class YouTubeExplodeService {
             title: videoDetails.title,
             thumbnailUrl: thumbnailUrl,
             youtubeVideoId: videoDetails.id.value,
-            views: _formatViewCount(videoDetails.engagement.viewCount ?? 0),
+            views: _formatViewCount(videoDetails.engagement.viewCount),
             duration: videoDetails.duration != null
                 ? _formatDuration(videoDetails.duration!)
                 : '',
